@@ -1,1 +1,550 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Dharma Drishti | धर्म को समझिए</title>
+
+    <meta name="description"
+        content="Dharma Drishti — Hindu Dharma se jude prashnon ko shastriya drishtikon se samajhne ka ek saral prayas.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, "Noto Serif Devanagari", serif;
+            background: #faf7f0;
+            color: #2b2118;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e6ddcf;
+            background: #fffdf9;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 13px;
+            font-weight: normal;
+            opacity: 0.7;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2b2118;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .om {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 7vw, 70px);
+            margin-bottom: 15px;
+        }
+
+        .tagline {
+            font-size: 21px;
+            margin-bottom: 35px;
+            opacity: 0.8;
+        }
+
+        .search-box {
+            max-width: 700px;
+            margin: auto;
+            display: flex;
+            background: white;
+            border: 1px solid #d9cdbc;
+            border-radius: 50px;
+            padding: 7px;
+            box-shadow: 0 10px 30px rgba(70, 50, 30, 0.08);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            background: transparent;
+        }
+
+        .search-box button {
+            border: none;
+            border-radius: 40px;
+            padding: 0 25px;
+            cursor: pointer;
+            background: #5b3324;
+            color: white;
+            font-size: 15px;
+        }
+
+        .categories {
+            padding: 60px 7%;
+            background: #fffdf9;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .category {
+            padding: 20px 10px;
+            text-align: center;
+            border: 1px solid #e3d8ca;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #faf7f0;
+        }
+
+        .category:hover {
+            transform: translateY(-3px);
+        }
+
+        .category .icon {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .questions {
+            padding: 70px 7%;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .question-card {
+            background: white;
+            padding: 25px;
+            border: 1px solid #e5dbce;
+            border-radius: 18px;
+            transition: 0.2s;
+        }
+
+        .question-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(60, 40, 20, 0.08);
+        }
+
+        .question-card small {
+            opacity: 0.6;
+        }
+
+        .question-card h3 {
+            margin: 12px 0;
+            font-size: 20px;
+        }
+
+        .read-more {
+            color: #70402c;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .about {
+            padding: 70px 7%;
+            background: #2b2118;
+            color: #fffaf2;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .about h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            background: #201812;
+            color: #d8cfc4;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                display: none;
+            }
+
+            .hero {
+                min-height: 80vh;
+                padding: 40px 18px;
+            }
+
+            .om {
+                font-size: 45px;
+            }
+
+            .tagline {
+                font-size: 18px;
+            }
+
+            .search-box {
+                border-radius: 18px;
+                flex-direction: column;
+                padding: 8px;
+            }
+
+            .search-box button {
+                padding: 13px;
+            }
+
+            .categories,
+            .questions,
+            .about {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            Dharma Drishti
+            <span>धर्म को समझिए</span>
+        </div>
+
+        <nav>
+            <a href="#questions">प्रश्न</a>
+            <a href="#categories">विषय</a>
+            <a href="#about">हमारे बारे में</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="om">ॐ</div>
+
+            <h1>धर्म को केवल मानिए नहीं,<br>समझिए।</h1>
+
+            <p class="tagline">
+                आपके मन में उठने वाले प्रश्नों को
+                शास्त्रीय दृष्टिकोण से समझने का एक प्रयास।
+            </p>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="आपके मन में क्या प्रश्न है?"
+                >
+
+                <button onclick="searchQuestions()">
+                    खोजें
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="categories" id="categories">
+
+        <div class="section-title">
+
+            <h2>किस विषय को समझना चाहते हैं?</h2>
+
+            <p>
+                अपने प्रश्न के अनुसार विषय चुनें।
+            </p>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            <div class="category">
+                <div class="icon">🕉️</div>
+                <div>धर्म</div>
+            </div>
+
+            <div class="category">
+                <div class="icon">⚖️</div>
+                <div>कर्तव्य</div>
+            </div>
+
+            <div class="category">
+                <div class="icon">🧘</div>
+                <div>कर्म</div>
+            </div>
+
+            <div class="category">
+                <div class="icon">❤️</div>
+                <div>परिवार</div>
+            </div>
+
+            <div class="category">
+                <div class="icon">🧠</div>
+                <div>मन</div>
+            </div>
+
+            <div class="category">
+                <div class="icon">📖</div>
+                <div>शास्त्र</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUESTIONS -->
+    <section class="questions" id="questions">
+
+        <div class="section-title">
+
+            <h2>मन में उठने वाले प्रश्न</h2>
+
+            <p>
+                कुछ ऐसे प्रश्न जिन पर हम साथ में विचार कर सकते हैं।
+            </p>
+
+        </div>
+
+
+        <div class="question-grid" id="questionGrid">
+
+
+            <div class="question-card">
+
+                <small>धर्म • सत्य</small>
+
+                <h3>
+                    क्या हर परिस्थिति में सत्य बोलना ही धर्म है?
+                </h3>
+
+                <p>
+                    सत्य, अहिंसा और परिस्थिति के बीच संबंध को समझें।
+                </p>
+
+                <br>
+
+                <a href="#" class="read-more">
+                    पढ़ें →
+                </a>
+
+            </div>
+
+
+            <div class="question-card">
+
+                <small>कर्म • जीवन</small>
+
+                <h3>
+                    क्या कर्म करते समय परिणाम की चिंता नहीं करनी चाहिए?
+                </h3>
+
+                <p>
+                    भगवद्गीता के कर्मयोग के दृष्टिकोण से इस प्रश्न को समझें।
+                </p>
+
+                <br>
+
+                <a href="#" class="read-more">
+                    पढ़ें →
+                </a>
+
+            </div>
+
+
+            <div class="question-card">
+
+                <small>मन • क्रोध</small>
+
+                <h3>
+                    क्या क्रोध करना अधर्म है?
+                </h3>
+
+                <p>
+                    क्रोध के कारण और उस पर नियंत्रण के विषय में विचार।
+                </p>
+
+                <br>
+
+                <a href="#" class="read-more">
+                    पढ़ें →
+                </a>
+
+            </div>
+
+
+            <div class="question-card">
+
+                <small>कर्तव्य • परिवार</small>
+
+                <h3>
+                    अगर मेरा कर्तव्य और मेरी इच्छा अलग हों तो क्या करूँ?
+                </h3>
+
+                <p>
+                    कर्तव्य और व्यक्तिगत इच्छा के बीच संतुलन को समझें।
+                </p>
+
+                <br>
+
+                <a href="#" class="read-more">
+                    पढ़ें →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+
+        <div class="about-content">
+
+            <h2>प्रश्न करना गलत नहीं है।</h2>
+
+            <p>
+                Dharma Drishti का उद्देश्य किसी व्यक्ति पर विचार थोपना नहीं,
+                बल्कि हिंदू धर्म के शास्त्रीय स्रोतों और विचारों को
+                सरल भाषा में समझने का प्रयास करना है।
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        © 2026 Dharma Drishti · एक अध्ययन एवं चिंतन का प्रयास
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function searchQuestions() {
+
+            const input =
+                document.getElementById("searchInput").value
+                .toLowerCase()
+                .trim();
+
+            const cards =
+                document.querySelectorAll(".question-card");
+
+            if (input === "") {
+                alert("कृपया अपना प्रश्न लिखें।");
+                return;
+            }
+
+            let found = false;
+
+            cards.forEach(card => {
+
+                const text =
+                    card.innerText.toLowerCase();
+
+                if (text.includes(input)) {
+
+                    card.style.display = "block";
+                    found = true;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+            if (!found) {
+
+                alert(
+                    "इस प्रश्न का उत्तर अभी हमारे संग्रह में नहीं है।"
+                );
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
